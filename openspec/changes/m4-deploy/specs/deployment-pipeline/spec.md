@@ -38,4 +38,4 @@ After updating the apps, a deployment SHALL check that the public home page, an 
 
 #### Scenario: The pull request comment carries no identifiers
 - **WHEN** the comment for a `preview` deployment is composed
-- **THEN** it contains the two addresses and the personas' names, and no object id, tenant id or password
+- **THEN** it contains the two addresses and the personas' names, and no object id, directory id or password
