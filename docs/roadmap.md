@@ -199,6 +199,26 @@ Technical decisions, recorded in each change's `design.md` or in ADRs 0012 and 0
 - **Addresses:** Container Apps' default addresses on `cae-shared`, with managed TLS; a custom domain waits for production.
 Acceptance journey: a merge to `main` deploys and keeps its data; a slice pull request deploys to `preview` with seeded scenarios and the owner persona signs in; a second deployment of each needs no operator; a `preview` reset needs no server privileges and cannot reach `herald_main`; the measured monthly cost of both slots is recorded beside the base cost (M4's exit criteria in the milestone table above).
 
+## H2 batches — accepted 30 November 2026
+
+H2's work, grouped into batches under [ADR 0018](adr/0018-deliver-in-batches-tested-on-a-deployed-preview.md). The maintainer accepted the map on 30 November 2026 and allowed batch 1 to start while M4's last measurements finish. It reorders the [H2 discovery's](herald-h2-functional-discovery.md#13-decision-summary-gates-and-delivery-handoff) suggested batches so that the first one is a testable journey: self-service entry comes first, and private invitations move to the deadline batch. Each slice's boundary is refined when it is proposed; each batch's decision session settles its rows before its proposals pull request. Rules come from the H2 discovery and the [decision register](herald-functional-discovery.md#15-decision-register-and-development-gates) (D-30–38); nothing here decides a rule. Slices that change the same module's EF Core model run in series.
+
+| Batch | Goal | Slices (main module) | Acceptance |
+|---|---|---|---|
+| 1. Enter on your own | H2-UJ-01 up to check-in | `h2-participant-accounts` (Organisations), `h2-tournament-directory` (Tournaments), `h2-self-service-entries` then `h2-my-competitions-and-check-in` (Registration), `h2-inbox` (new Notifications module, ADR 0017) | H2-AT-01–05 |
+| 2. Deadlines and notices | H2-UJ-05, H2-UJ-03 | `h2-scheduled-registration`, `h2-minimum-field-cancellation`, `h2-private-invitations`, in series (Tournaments) | H2-AT-03 (private), 11–19, 25 |
+| 3. Teams | H2-UJ-02 | `h2-persistent-teams`, `h2-team-representation`, `h2-roster-acceptance-and-freeze` (Registration), `h2-lineup-submission` (Competition) | H2-AT-06–08 |
+| 4. Competitor results | H2-UJ-04 | `h2-scoped-staff` (Organisations), `h2-competitor-reports` then `h2-disputes-and-referees` (Competition) | H2-AT-09, 10, 21, 23 |
+| 5. History, linkage and API | H2-UJ-06 and the integrated H2 acceptance | `h2-private-history`, `h2-guest-linkage`, `h2-api-parity-journey` | H2-AT-20, 22, 24 |
+
+### Batch 1: enter on your own
+
+Goal: a person creates a participant account, finds a public tournament, applies, waits or is admitted, sees it in My competitions with its notices, and checks in.
+
+Decision rows: D-30, D-33, the public and unlisted part of D-32 and the inbox part of D-38. The decision session of 30 November 2026 confirmed D-33 with a simpler rejection rule (a rejected participant may apply again), all H2-EN-01 filters, an alias recorded per entry, team tournaments readable but not open to self-service until batch 3, and the inbox in this batch so that admission, promotion and rejection reach the participant. D-30's provider design is left to `h2-participant-accounts`' design.md as an open question for the proposals pull request.
+
+Acceptance journey: a new participant signs up and is denied administration and organisation creation (H2-AT-01); an account whose alias matches a guest applies with no coincidence check, and a repeated request returns the same entry (H2-AT-02); anonymous search lists public tournaments only and an unlisted link opens (H2-AT-03, public and unlisted part); two applications race for the last slot and a cancellation promotes one waiting entry, with its notice (H2-AT-04); the admitted participant checks in and undoes it before start, and a waiting entry cannot (H2-AT-05).
+
 ## Ideas outside the plan
 
 Feature ideas not yet planned are kept as GitHub issues labelled `idea` (template `.github/ISSUE_TEMPLATE/idea.yml`). They are not commitments: review them when the target delivery above is complete, or earlier if one fits a horizon being refined, and turn one into an OpenSpec change or close it with its reason.
