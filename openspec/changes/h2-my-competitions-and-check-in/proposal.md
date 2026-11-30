@@ -2,6 +2,8 @@
 
 **Proposed in H2 batch 1's proposals pull request, 30 November 2026.** The rules come from [H2-EN-03](../../../docs/herald-h2-functional-discovery.md#h2-en-03-my-competitions-and-next-action), [H2-EN-04](../../../docs/herald-h2-functional-discovery.md#h2-en-04-check-in) and D-33, confirmed on 30 November 2026. It depends on `h2-self-service-entries`. Merging the proposals pull request approves this change (ADR 0018); task 1.1 records that approval.
 
+**Review answers, 30 November 2026 (#111):** the maintainer accepted Q1 and the prototypes as they are.
+
 ## Why
 
 A participant with entries in several tournaments needs one place that tells them where they stand and what to do next (XP-04). Check-in is still an owner-only action (`entrant-check-in`), while H2-EN-04 lets an admitted participant confirm or undo it before start. H2-AT-05 is its acceptance.

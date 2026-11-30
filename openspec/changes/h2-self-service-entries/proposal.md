@@ -2,6 +2,8 @@
 
 **Proposed in H2 batch 1's proposals pull request, 30 November 2026.** The rules come from [H2-EN-02](../../../docs/herald-h2-functional-discovery.md#h2-en-02-applications-capacity-and-departures), [H2-ID-02](../../../docs/herald-h2-functional-discovery.md#h2-id-02-guests-and-later-verified-linkage) and the batch's decision session of 30 November 2026, which confirmed D-33 with a simpler rejection rule and an alias recorded per entry. It depends on `h2-participant-accounts`. Merging the proposals pull request approves this change (ADR 0018); task 1.1 records that approval.
 
+**Review answers, 30 November 2026 (#111):** the maintainer accepted Q1 to Q3 and the prototypes as they are.
+
 ## Why
 
 Only an organisation's owner can enter someone in a tournament (`guest-entries`). H2's first outcome is that a participant obtains a place on their own under the same capacity and queue rules (H2-EN-02). H2-AT-02 (no coincidence checks, repeats return the same entry) and H2-AT-04 (the last-slot race and one promotion per vacancy) are its acceptance.

@@ -2,6 +2,8 @@
 
 **Proposed in H2 batch 1's proposals pull request, 30 November 2026.** The rules come from [H2-NT-01](../../../docs/herald-h2-functional-discovery.md#h2-nt-01-in-app-inbox) and [ADR 0017](../../../docs/adr/0017-notifications-consume-fact-events.md). The batch's decision session of 30 November 2026 placed the inbox in this batch, so that admission, promotion and rejection reach the participant. It depends on `h2-self-service-entries`, which records participant entries and their causes. Merging the proposals pull request approves this change (ADR 0018); task 1.1 records that approval.
 
+**Review answers, 30 November 2026 (#111):** the maintainer accepted Q1 and Q2 and the prototypes as they are.
+
 ## Why
 
 A participant who waits for a place is not watching the page when a slot frees: H2-EN-02 says that a promotion "creates a notice". ADR 0017 places notices in a consumer-only `Notifications` module, created with its first consumer, which this is. H2-AT-04's promotion and part of H2-AT-20 (no duplicate notices; delivery never reverses a decision) are its acceptance.

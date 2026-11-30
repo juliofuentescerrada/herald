@@ -2,6 +2,8 @@
 
 **Proposed in H2 batch 1's proposals pull request, 30 November 2026.** The rules come from [H2-EN-01](../../../docs/herald-h2-functional-discovery.md#h2-en-01-directory-and-tournament-detail) and [H2-ID-03](../../../docs/herald-h2-functional-discovery.md#h2-id-03-visibility-and-invitation-lifecycle). The batch's decision session of 30 November 2026 chose every EN-01 filter and team tournaments readable without self-service until batch 3 (roadmap, H2 batch 1). It depends on no other slice. Merging the proposals pull request approves this change (ADR 0018); task 1.1 records that approval.
 
+**Review answers, 30 November 2026 (#111):** the maintainer accepted Q1 and Q2 and the prototypes as they are.
+
 ## Why
 
 A tournament can only be followed by someone who already has its link (`public-tournament-page`). H2's first outcome starts with discovery: a person finds a suitable event and reads its conditions before any account (XP-02, XP-03). H2-AT-03 tests that only public tournaments are listed.

@@ -17,7 +17,7 @@ See proposal.md (Why). ADR 0014 signs organisers in through the External ID dire
 ### D-1 Registrations and user flow (Q1)
 
 - `herald-portal`: a single-page application registration for the public application, with redirect URIs `<origin>/auth` for local, `preview` and `main`, and the `access_as_user` permission on `herald-api`, with admin consent. Assignment is **not** required.
-- A user flow of Herald's own, `herald-signup`: sign-up and sign-in with e-mail one-time passcode, collecting no attributes beyond what the provider requires. Only `herald-portal` is attached to it. Arcana's `signin` flow keeps sign-up off.
+- A user flow of Herald's own, `herald-signup`: sign-up and sign-in **only with Discord**, added to the directory as a custom OpenID Connect identity provider (authorisation code with PKCE, Discord's discovery document, a Discord application owned by the maintainer with its secret held by the directory, never by Herald). Local accounts and e-mail one-time passcode are not enabled in this flow. It collects no attributes beyond what the provider requires. Only `herald-portal` is attached to it. Arcana's `signin` flow keeps sign-up off. Another provider later is one more identity provider on the same flow, with no change to Herald's code.
 - `herald-api` → Assignment required: **No**. An unassigned person can then obtain a token for the API, but without the `Organiser` role. `herald-admin` keeps assignment, so the provider still refuses unassigned people at the admin application.
 
 The admin boundary moves from "the provider will not issue a token" to "the token has no role and the host answers 403". The host already enforces the role on every admin endpoint (`sign-in`: 401/403 before any handler); an architecture test keeps every admin endpoint under that policy.
@@ -52,11 +52,13 @@ Visual choices (G-/RU-): participant copy speaks to the person ("your entries");
 
 ## Assumptions for review
 
-- **A-1** E-mail one-time passcode, as in Arcana's flow, is the only sign-up method in H2. Social providers are not added.
+- **A-1** Discord is the only sign-up and sign-in method for participants (review answer of 30 November 2026). The alias is chosen in Herald, never taken from the Discord profile.
 - **A-2** An alias is required before any participant action, but reading pages never requires it.
 
 ## Risks / Trade-offs
 
 - [`herald-api` issues tokens to anyone in the directory] → the role check on every admin endpoint becomes the only barrier, and an architecture test fails if an admin endpoint escapes the policy. Participant endpoints check the person on every request.
 - [Self-service accounts in a directory shared with Arcana] → only Arcana's assignment settings keep them out of Arcana. Task 2.1 asks Steward's operator to confirm those settings before the user flow is created.
+- [Discord as an OpenID Connect provider is unverified] → External ID federates only OpenID Connect providers. Discord publishes a discovery document, but its acceptance of the `openid` scope and the ID token claims External ID needs are not confirmed. Task 2.1 verifies them first. If Discord cannot be federated that way, the slice stops and asks the maintainer rather than falling back to another method.
+- [Two persons for an organiser who plays] → the administrator account and the Discord account are separate directory identities. Accepted for H2; any later linking is a decision of its own.
 - [Hydration swap of the header] → a brief signed-out header on reload for a signed-in person; the header reserves the button's width so the layout does not move.

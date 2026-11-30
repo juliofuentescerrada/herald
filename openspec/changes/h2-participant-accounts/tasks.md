@@ -4,7 +4,7 @@
 
 ## 2. Directory and host
 
-- [ ] 2.1 Ask Steward's operator for `herald-portal`, the `herald-signup` user flow and assignment off on `herald-api`, after they confirm that Arcana's registrations require assignment; record the steps in `docs/operations/identity.md` (design D-1)
+- [ ] 2.1 Verify that Discord can be federated as a custom OpenID Connect provider (discovery document, `openid` scope, ID token claims), and stop to ask the maintainer if not; then ask Steward's operator, once they confirm that Arcana's registrations require assignment, for the Discord identity provider, `herald-portal`, the Discord-only `herald-signup` user flow and assignment off on `herald-api`; record the steps in `docs/operations/identity.md` (design D-1)
 - [ ] 2.2 `HeraldApi` participant group and its policy; architecture test that every admin endpoint requires the Organiser role (D-1, D-2)
 - [ ] 2.3 Organisations: participant alias on `Person`, `GET`/`PUT /api/participant/account`, migration; API tests for every `participant-accounts` scenario, including 403 for a participant on admin endpoints (D-3)
 - [ ] 2.4 Regenerate Wolverine code (`codegen write`) and the OpenAPI documents and clients (`pnpm api:generate`); CI drift checks pass

@@ -1,10 +1,10 @@
 ## ADDED Requirements
 
 ### Requirement: Anyone can create a participant account
-The public application SHALL let anyone create an account and sign in through Herald's own sign-up and sign-in flow of the configured provider. A participant account SHALL grant no Organiser role, organisation membership, organisation creation or access to organisation records. A person SHALL remain keyed on the provider's directory and object identifiers, so a person who is both an organiser and a participant is one person.
+The public application SHALL let anyone create an account and sign in through Herald's own sign-up and sign-in flow of the configured provider, and only with an external identity provider: Discord, until another is added. The flow SHALL offer no local account or e-mail passcode. A participant account SHALL grant no Organiser role, organisation membership, organisation creation or access to organisation records. A person SHALL remain keyed on the provider's directory and object identifiers.
 
 #### Scenario: A visitor creates an account
-- **WHEN** a visitor chooses Sign in in the public application and completes the provider's sign-up
+- **WHEN** a visitor chooses Sign in in the public application and completes the sign-up with their Discord account
 - **THEN** they return to the page they were on, signed in as a participant
 
 #### Scenario: A participant cannot create an organisation
