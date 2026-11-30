@@ -205,7 +205,7 @@ H2's work, grouped into batches under [ADR 0018](adr/0018-deliver-in-batches-tes
 
 | Batch | Goal | Slices (main module) | Acceptance |
 |---|---|---|---|
-| 1. Enter on your own | H2-UJ-01 up to check-in | `h2-participant-accounts` (Organisations), `h2-tournament-directory` (Tournaments), `h2-self-service-entries` then `h2-my-competitions-and-check-in` (Registration), `h2-inbox` (new Notifications module, ADR 0017) | H2-AT-01–05 |
+| 1. Enter on your own | H2-UJ-01 up to check-in | `h2-participant-accounts` (Organisations), `h2-tournament-directory` (Tournaments), `h2-self-service-entries` (Registration), then `h2-my-competitions-and-check-in` (Registration) and `h2-inbox` (new Notifications module, ADR 0017) side by side | H2-AT-01–05 |
 | 2. Deadlines and notices | H2-UJ-05, H2-UJ-03 | `h2-scheduled-registration`, `h2-minimum-field-cancellation`, `h2-private-invitations`, in series (Tournaments) | H2-AT-03 (private), 11–19, 25 |
 | 3. Teams | H2-UJ-02 | `h2-persistent-teams`, `h2-team-representation`, `h2-roster-acceptance-and-freeze` (Registration), `h2-lineup-submission` (Competition) | H2-AT-06–08 |
 | 4. Competitor results | H2-UJ-04 | `h2-scoped-staff` (Organisations), `h2-competitor-reports` then `h2-disputes-and-referees` (Competition) | H2-AT-09, 10, 21, 23 |
