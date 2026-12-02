@@ -51,7 +51,7 @@ Excludes payments/refunds, chat, evidence attachments, appeals, email/push chann
 
 ### H2-ID-01 Open participant account, restricted administration
 
-Anyone may create a participant account and choose their display alias. Authentication is required before a self-service mutation. Identity is stable and is never inferred from an email address or name. A participant account does not grant the administrator application role, organisation membership, organisation creation or access to private operational records.
+Anyone may create a participant account and choose their display alias. Aliases are not unique; an entry records the alias it was made with, as a guest's entry records its name, so a later change applies to new entries only (confirmed 30 November 2026, H2 batch 1 decision session). Participants sign up and sign in only through external identity providers, starting with Discord alone (30 November 2026, review of the batch 1 proposals, #111). Authentication is required before a self-service mutation. Identity is stable and is never inferred from an email address or name. A participant account does not grant the administrator application role, organisation membership, organisation creation or access to private operational records.
 
 A person already authorised to administer may also participate. The interface shows the available contexts without combining their permissions. A staff invitation alone does not enable administrator sign-in: the recipient must also pass the existing platform-managed eligibility process. Show separately whether invitation acceptance or administrator habilitation is pending.
 
@@ -87,7 +87,7 @@ Availability is informative; only successful admission secures a place. Full tou
 
 Use H1's admission semantics: admitted entries consume one slot; waiting applications do not. Show waiting for capacity separately from waiting for approval. With automatic admission, a vacancy promotes the first eligible waiting entry while registration is open; promotion directly grants the slot and creates a notice. Manual admission respects capacity and records exceptions to queue priority.
 
-Participants apply only while registration is open. After closure, only an authorised operator may admit before start, subject to the deadline outcome in §5. A duplicate request for the same known identity returns its existing application rather than another slot. Cancellation before start frees a place; reapplication loses queue priority. Rejection has a private reason and a new application requires the director's permission.
+Participants apply only while registration is open. After closure, only an authorised operator may admit before start, subject to the deadline outcome in §5. A duplicate request for the same known identity returns its existing application rather than another slot. Cancellation before start frees a place; reapplication loses queue priority. Rejection has a private reason; the participant may apply again, as a new application at the end of the queue (confirmed 30 November 2026, H2 batch 1 decision session).
 
 If pairings are published, a participant requests cancellation and the director first withdraws/reviews publication before changing the field. After competition start, use competitive withdrawal, preserve earlier outcomes and apply H1's remaining-match policy. No late entrants after start. Automatic cancellation of the whole tournament is a separate terminal action, not a set of voluntary withdrawals.
 
