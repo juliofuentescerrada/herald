@@ -1,6 +1,6 @@
 # 0012. Host on Azure Container Apps, with managed identity and OpenTofu
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-06
 
 ## Context
@@ -44,3 +44,5 @@ Herald shares an Azure subscription with the maintainer's other projects, Arcana
 - Negative: SSR adds a frontend server runtime to deploy and observe alongside the API; shared caches exclude private and personalised responses and request-specific state stays isolated (ADR 0011).
 - Delivery dependency: H1 identity is not delayed until M4. Select the user identity provider and organisation-isolation approach with the H1 access slice. A remote pilot needs an accessible environment; if the shared Azure platform is not ready, explicitly plan a reviewed pilot environment rather than silently bypassing the M4 platform boundary.
 - Follow-ups: the platform repository is done (Steward, M1–M3: discovery by name, least-privilege onboarding, Arcana recreated). In M4: North Europe; Steward's naming `<type>-herald[-<function>]`, the `main` slot without a suffix and `preview` with `-preview` (`ca-herald-api`, `ca-herald-preview-api`); Herald's onboarding in Steward's `onboard-herald` change; the measured cost of both slots.
+
+Implemented by M4's slices (`m4-cloud-runtime`, `m4-images`, `m4-infra`, `m4-deploy`), deployed and measured from 28 November to 9 December 2026; accepted by the maintainer by merging `m4-deploy`'s third pull request.

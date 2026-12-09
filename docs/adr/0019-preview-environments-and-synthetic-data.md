@@ -1,6 +1,6 @@
 # 0019. Preview environments in fixed slots, with synthetic data seeded through the API
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-12
 
 ## Context
@@ -75,4 +75,6 @@ Measured by `m4-deploy` from 28 November to 8 December 2026: the two slots cost 
 - Negative: seeds must follow every change of the endpoints they call; a stale scenario fails the seeding step, which CI runs.
 - Follow-ups: the change that adds the seeding tool and its first scenarios (`dev-synthetic-data`, during H1); the broker as a configuration option, slots, pipeline, personas and cost measurement in M4; a second slot if two slices ever need testing at once.
 
-Direction agreed with the maintainer on 12 November 2026 (`main` keeps its data with a manual reset; test personas in the shared directory; cost noted); the details remain Proposed.
+Direction agreed with the maintainer on 12 November 2026 (`main` keeps its data with a manual reset; test personas in the shared directory; cost noted).
+
+Implemented by M4's slices (`m4-cloud-runtime`, `m4-images`, `m4-infra`, `m4-deploy`), deployed and measured from 28 November to 9 December 2026; accepted by the maintainer by merging `m4-deploy`'s third pull request.
