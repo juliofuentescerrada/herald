@@ -1,7 +1,7 @@
 # 0019. Preview environments in fixed slots, with synthetic data seeded through the API
 
 - Status: Accepted
-- Date: 2026-11-12
+- Date: 2026-11-12 (accepted 2026-12-09)
 
 ## Context
 
