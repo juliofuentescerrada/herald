@@ -1,7 +1,7 @@
 # 0019. Preview environments in fixed slots, with synthetic data seeded through the API
 
-- Status: Proposed
-- Date: 2026-11-12
+- Status: Accepted
+- Date: 2026-11-12 (accepted 2026-12-09)
 
 ## Context
 
@@ -54,6 +54,8 @@ Previews add almost nothing to the base cost of the infrastructure, which the sh
 
 M4 records the measured monthly cost of `main` and `preview` beside the base cost, and alerts on the platform budget. A minimum replica count above zero, an always-on SSR runtime or a database server per slot would each break this estimate and need a decision.
 
+Measured by `m4-deploy` from 28 November to 8 December 2026: the two slots cost 0.00 EUR (inside the consumption plan's free grant; `budget-herald` 0 of 10 EUR) and sent about 250 MB a month to Log Analytics, inside its free ingestion, beside a base cost of about 15 EUR a month for the shared PostgreSQL server and 4.5 EUR for the registry, which Steward carries for every project ([m4-deploy's evidence](../../openspec/changes/archive/2026-12-09-m4-deploy/design.md#evidence)).
+
 ## Alternatives considered
 
 - **One environment per pull request**: needs a redirect URI per pull request, so either write rights on the shared directory's application registration in the pipeline or a fake provider exposed publicly; and ADR 0018 tests one slice at a time, so a second slot would sit idle.
@@ -73,4 +75,6 @@ M4 records the measured monthly cost of `main` and `preview` beside the base cos
 - Negative: seeds must follow every change of the endpoints they call; a stale scenario fails the seeding step, which CI runs.
 - Follow-ups: the change that adds the seeding tool and its first scenarios (`dev-synthetic-data`, during H1); the broker as a configuration option, slots, pipeline, personas and cost measurement in M4; a second slot if two slices ever need testing at once.
 
-Direction agreed with the maintainer on 12 November 2026 (`main` keeps its data with a manual reset; test personas in the shared directory; cost noted); the details remain Proposed.
+Direction agreed with the maintainer on 12 November 2026 (`main` keeps its data with a manual reset; test personas in the shared directory; cost noted).
+
+Implemented by M4's slices (`m4-cloud-runtime`, `m4-images`, `m4-infra`, `m4-deploy`), deployed and measured from 28 November to 9 December 2026; accepted by the maintainer by merging `m4-deploy`'s third pull request.

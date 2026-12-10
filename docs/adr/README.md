@@ -20,11 +20,11 @@ One significant decision per record: context, decision, alternatives and consequ
 | [0009](0009-azure-service-bus-through-wolverine.md) | Azure Service Bus through Wolverine; MediatR and MassTransit left out for their licences | Proposed |
 | [0010](0010-tests-as-specifications.md) | Tests read as specifications, and run against real PostgreSQL above the domain | Proposed |
 | [0011](0011-angular-front-end-and-generated-api-contract.md) | Two Angular apps, functional features, shared UI and generated API contracts | Proposed; rendering/features direction confirmed |
-| [0012](0012-azure-hosting.md) | Host on Azure Container Apps, with managed identity and OpenTofu | Proposed |
+| [0012](0012-azure-hosting.md) | Host on Azure Container Apps, with managed identity and OpenTofu | Accepted |
 | [0013](0013-functional-delivery-scope.md) | Functional delivery with identity and direct teams from H1 | Accepted |
 | [0014](0014-identity-and-organisation-isolation.md) | Sign in through the shared External ID directory; Herald authorises and isolates organisations | Accepted |
 | [0015](0015-end-to-end-journeys-with-a-fake-identity-provider.md) | Test complete journeys end to end, signing in through a fake OpenID Connect provider | Proposed |
 | [0016](0016-integration-events-between-modules-through-durable-local-queues.md) | Integration events between modules of the host travel through durable local queues | Proposed |
 | [0017](0017-notifications-consume-fact-events.md) | Notifications consume fact events and live in their own module | Proposed |
 | [0018](0018-deliver-in-batches-tested-on-a-deployed-preview.md) | From H1's remaining slices, deliver in batches that the agent implements and the maintainer tests | Accepted |
-| [0019](0019-preview-environments-and-synthetic-data.md) | Preview environments in fixed slots, with synthetic data seeded through the API | Proposed |
+| [0019](0019-preview-environments-and-synthetic-data.md) | Preview environments in fixed slots, with synthetic data seeded through the API | Accepted |
