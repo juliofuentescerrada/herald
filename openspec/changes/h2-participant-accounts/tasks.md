@@ -1,6 +1,6 @@
 ## 1. Review gates
 
-- [ ] 1.1 Record in proposal.md that merging H2 batch 1's proposals pull request approved this change, with the review's answers to Q1 and Q2 and any change it asked for (ADR 0018); verify with `openspec validate h2-participant-accounts`
+- [x] 1.1 Record in proposal.md that merging H2 batch 1's proposals pull request approved this change, with the review's answers to Q1 and Q2 and any change it asked for (ADR 0018); verify with `openspec validate h2-participant-accounts`
 
 ## 2. Directory and host
 

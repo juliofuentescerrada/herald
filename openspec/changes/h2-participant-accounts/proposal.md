@@ -4,6 +4,8 @@
 
 **Review answers, 30 November 2026 (#111):** the maintainer accepted Q1 and Q2 and added to Q1 that sign-up and sign-in to `herald-portal` go only through external identity providers, starting with Discord alone (no e-mail one-time passcode). This proposal, its design, tasks and specification were revised accordingly.
 
+**Approved for implementation on 2 December 2026**, when the maintainer merged H2 batch 1's proposals pull request (#111) (ADR 0018). The review accepted Q1, with sign-up and sign-in through external identity providers only, Discord first, and Q2 as recommended; the revision above is the only change it asked for.
+
 ## Why
 
 Herald signs in only the organisers the platform operator assigns (D-21). H2 needs anyone to be able to take part on their own: D-30, confirmed on 13 November 2026, opens participant accounts without opening administration. Every later H2 slice acts as a signed-in participant, so this one comes first. H2-AT-01 is its acceptance.
